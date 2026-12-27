@@ -1,0 +1,161 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8"><link rel="icon" href="data:,">
+<style>
+html, body {
+  margin: 0; padding: 0; width: 1920px; height: 1080px;
+  overflow: hidden; background: #040507;
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "Hiragino Mincho ProN", serif;
+}
+#stage { position: absolute; inset: 0; overflow: hidden; }
+.scene { position: absolute; inset: 0; display: none; overflow: hidden; }
+.half { position: absolute; inset: 0; overflow: hidden; }
+.bg {
+  position: absolute; left: -6%; top: -6%; width: 112%; height: 112%;
+  background-size: cover; background-position: center;
+}
+.tint { position: absolute; inset: 0; pointer-events: none; }
+.char {
+  position: absolute; bottom: -22px; height: 980px;
+  transform-origin: 50% 100%; pointer-events: none;
+}
+.char img { height: 100%; display: block; }
+.char .wind {
+  position: absolute; left: 0; top: 0; height: 100%;
+  filter: url(#wind);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 48%, #000 74%);
+  mask-image: linear-gradient(to bottom, transparent 48%, #000 74%);
+}
+.vs {
+  position: absolute; left: 0; width: 1920px; top: 315px; text-align: center;
+  font-weight: 900; font-size: 192px; font-style: italic; color: #fff6dc;
+  letter-spacing: 6px;
+  text-shadow: 0 0 28px #fff, 0 0 75px #ffb32c, 0 0 150px #ff3b00, 8px 10px 0 #4a1500;
+}
+.plate {
+  position: absolute; bottom: 156px; color: #fff;
+  background: linear-gradient(90deg, rgba(6,8,12,0.88), rgba(6,8,12,0.34));
+  padding: 16px 28px; border-radius: 4px;
+}
+.plate.right {
+  background: linear-gradient(270deg, rgba(6,8,12,0.88), rgba(6,8,12,0.34));
+  text-align: right;
+}
+.plate .nm {
+  font-size: 56px; font-weight: 900; letter-spacing: 5px;
+  text-shadow: 0 4px 20px #000, 0 0 28px #000;
+}
+.plate .sb {
+  font-family: "PingFang SC", "STHeiti", "Hiragino Sans GB", sans-serif;
+  font-size: 24px; letter-spacing: 3px; margin-top: 6px;
+  color: #ebd9b4; text-shadow: 0 2px 10px #000;
+}
+.plate .bar { height: 6px; width: 380px; margin-bottom: 14px; box-shadow: 0 0 18px currentColor; }
+.tag {
+  position: absolute; top: 52px; left: 0; width: 1920px; text-align: center;
+  font-weight: 700; font-size: 29px; letter-spacing: 15px; color: #f3d080;
+  text-shadow: 0 0 18px #000, 0 2px 8px #000;
+}
+.tag span {
+  display: inline-block; padding: 8px 36px;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0.80), rgba(0,0,0,0) 76%);
+  border-top: 1px solid rgba(243,208,128,0.40);
+  border-bottom: 1px solid rgba(243,208,128,0.40);
+}
+.big {
+  position: absolute; left: 0; width: 1920px; text-align: center;
+  font-weight: 900; color: #fce8be;
+  text-shadow: 0 6px 28px #000, 0 0 58px rgba(0,0,0,0.92);
+}
+.subline {
+  font-family: "PingFang SC", "STHeiti", sans-serif;
+  font-weight: 500; color: #e8d8b4;
+  text-shadow: 0 3px 16px #000, 0 0 30px #000;
+}
+.ledger-grid {
+  position: absolute; left: 110px; right: 110px; top: 220px;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px;
+}
+.lcard {
+  position: relative; overflow: hidden;
+  background: linear-gradient(180deg, rgba(16,14,12,0.92), rgba(7,7,10,0.96));
+  border: 1px solid rgba(235, 190, 108, 0.45);
+  border-top: 4px solid #f0b24a;
+  border-radius: 6px; padding: 34px 24px 86px; text-align: center;
+  box-shadow: 0 14px 40px rgba(0,0,0,0.88);
+}
+.lcard .idx {
+  font-family: "PingFang SC", "STHeiti", sans-serif;
+  font-size: 19px; font-weight: 700; letter-spacing: 5px; color: #e8b04a;
+}
+.lcard .who { font-size: 42px; font-weight: 900; letter-spacing: 5px; color: #fff0d0; margin: 16px 0 12px; }
+.lcard .loc { font-family: "PingFang SC", sans-serif; font-size: 20px; color: #b8c2d0; letter-spacing: 2px; margin-bottom: 18px; }
+.lcard .why {
+  font-family: "PingFang SC", "STHeiti", sans-serif;
+  font-size: 23px; font-weight: 600; color: #ffb5a4; letter-spacing: 2px; line-height: 1.5;
+}
+.lcard .seal {
+  position: absolute; right: 16px; bottom: 16px;
+  border: 3px solid #ff3a28; color: #ff4a36; border-radius: 4px;
+  padding: 2px 12px; font-size: 28px; font-weight: 900; letter-spacing: 3px;
+  transform: rotate(-14deg); background: rgba(45,6,6,0.72);
+  box-shadow: 0 0 16px rgba(255,40,20,0.45);
+}
+.ration-strip {
+  position: absolute; left: 108px; bottom: 160px; display: flex; gap: 20px;
+}
+.rpill {
+  background: rgba(12, 9, 7, 0.88); border: 1px solid rgba(235,190,108,0.55);
+  border-left: 4px solid #f0b24a; border-radius: 4px;
+  padding: 14px 26px; font-family: "PingFang SC", "STHeiti", sans-serif;
+  font-size: 26px; font-weight: 700; letter-spacing: 4px; color: #ffe7b8;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.85);
+}
+.oath-box {
+  position: absolute; left: 50%; top: 150px; transform: translateX(-50%);
+  white-space: nowrap;
+  background: rgba(14, 5, 5, 0.86);
+  border-top: 2px solid #ff7a42; border-bottom: 2px solid #ff7a42;
+  padding: 14px 52px; font-size: 40px; font-weight: 900; letter-spacing: 8px;
+  color: #ffe8c8; text-shadow: 0 4px 24px #000, 0 0 36px rgba(255,70,25,0.65);
+  box-shadow: 0 12px 36px rgba(0,0,0,0.9);
+}
+.stamp-big {
+  position: absolute; left: 50%; top: 44%; transform: translate(-50%,-50%) rotate(-9deg);
+  white-space: nowrap;
+  border: 7px solid #ff3a28; color: #ff4a36; border-radius: 10px;
+  padding: 14px 48px; font-size: 92px; font-weight: 900; letter-spacing: 14px;
+  background: rgba(34, 4, 4, 0.80);
+  text-shadow: 0 0 28px rgba(255,40,20,0.9), 0 5px 16px #000;
+  box-shadow: 0 0 60px rgba(255,36,20,0.65), inset 0 0 24px rgba(255,36,20,0.35);
+}
+canvas { position: absolute; inset: 0; pointer-events: none; }
+#grain { position: absolute; inset: -60px; opacity: 0.08; mix-blend-mode: overlay; pointer-events: none; }
+#vig {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0) 46%, rgba(0,0,0,0.84) 100%);
+}
+#flash { position: absolute; inset: 0; background: #fff6e0; opacity: 0; pointer-events: none; }
+#black { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <filter id="wind" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence id="turb" type="fractalNoise" baseFrequency="0.004 0.012" numOctaves="2" seed="7" result="n"/>
+      <feOffset id="toff" in="n" dx="0" dy="0" result="n2"/>
+      <feDisplacementMap in="SourceGraphic" in2="n2" scale="13" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+<div id="stage"></div>
+<canvas id="fx" width="1920" height="1080"></canvas>
+<canvas id="grain" width="1040" height="1200"></canvas>
+<div id="vig"></div>
+<div id="flash"></div>
+<div id="black"></div>
+<script src="panels.js"></script>
+</body>
+</html>

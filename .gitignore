@@ -1,0 +1,15 @@
+# 可再生逐帧渲染缓存与本地环境（勿入库）
+**/frames_map/
+**/frames_panel/
+**/frames_marsh/
+**/frames_all/
+**/smoke/
+**/tts_v1/
+**/node_modules/
+**/.venv/
+**/__pycache__/
+*.pyc
+*.tmp.mp4
+*.lim.mp4
+*.new.mp4
+.DS_Store
