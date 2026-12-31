@@ -10,7 +10,7 @@
 | --- | --- | --- | --- |
 | [`episodes/01_zanj_rebellion_ep1`](./episodes/01_zanj_rebellion_ep1/) | 《赞吉之主 · 第一集：四败一成 · 死牢舌辩 · 沼泽星火（863—869）》 | 正片 `07:29.10` (`13,473` 帧 · 1080p30) + 片头 `15.04s` (720p24) | 分享版成片、MiniMax 配音 15 秒片头、QA 总览图、完整源码、`assets/data/img/tts` 离线素材、`mix.wav`、`layout.json`、`subs.ass` |
 | [`episodes/02_zanj_battle_of_barges`](./episodes/02_zanj_battle_of_barges/) | 《赞吉之主 · 第二集：船舶日之战（869.10.24）》 | 正片 `07:06.5` (`12,795` 帧 · 1080p30) | 分享版成片、QA 48 宫格、完整可复刻工程、Opus 5.5 设计蓝图与关键帧/音频 stem |
-| [`episodes/03_zanj_sack_of_basra`](./episodes/03_zanj_sack_of_basra/) | 《赞吉之主 · 第三集：浴血巴士拉（871.9.7—9.10）》 | 正片 `04:56.60` (`8,898` 帧 · 1080p30) | 分享版成片（1080p 原片见 Release `ep3-v3`）、QA 48 宫格、完整双引擎工程（Three.js 3D 地图 + Opus 5.5 亮色关节人物动画 + 历史评述结尾）、油画人物/场景素材与 70 句配音 |
+| [`episodes/03_zanj_sack_of_basra`](./episodes/03_zanj_sack_of_basra/) | 《赞吉之主 · 第三集：浴血巴士拉（871.9.7—9.10）》 | 正片 `04:56.60` (`8,898` 帧 · 1080p30) | 分享版成片（91MB）、QA 48 宫格、完整双引擎工程（Three.js 3D 地图 + Opus 5.5 亮色关节人物动画 + 历史评述结尾）、油画人物/场景素材与 70 句配音 |
 
 ## 后续剧集规划
 
