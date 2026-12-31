@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><link rel="icon" href="data:,">
+<title>赞吉之主 第三集 · 血洗巴士拉</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; width: 1920px; height: 1080px;
+    overflow: hidden; background: #05070b;
+  }
+  #cv { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="cv" width="1920" height="1080"></canvas>
+<script src="cinema_core.js"></script>
+<script src="scene_cold.js"></script>
+<script src="scene_acts12.js"></script>
+<script src="scene_acts34.js"></script>
+<script src="scene_acts56.js"></script>
+<script src="scene_eval.js"></script>
+<script>
+(async function boot() {
+  const cv = document.getElementById('cv');
+  const ctx = cv.getContext('2d', { alpha: false });
+  const TL = await (await fetch('timeline.json')).json();
+  window.TL = TL;
+
+  const IMG_MANIFEST = {
+    // Portraits (cutouts & originals)
+    ali_rebel:         'img/ali_rebel.jpg',
+    ali_rebel_cut:     'img/ali_rebel_cut2.png',
+    ali_aban:          'img/ali_aban.jpg',
+    ali_aban_cut:      'img/ali_aban_cut2.png',
+    yahya_azraq:       'img/yahya_azraq.jpg',
+    yahya_azraq_cut:   'img/yahya_azraq_cut2.png',
+    bughraj:           'img/bughraj.jpg',
+    bughraj_cut:       'img/bughraj_cut2.png',
+    ibrahim:           'img/ibrahim_muhallabi.jpg',
+    ibrahim_cut:       'img/ibrahim_muhallabi_cut2.png',
+    abbasid_lord:      'img/abbasid_lord.jpg',
+    abbasid_lord_cut:  'img/abbasid_lord_cut2.png',
+    rayhan:            'img/rayhan.jpg',
+    rayhan_cut:        'img/rayhan_cut2.png',
+    // Painted historical backgrounds
+    bg_eclipse:        'img/bg_eclipse_mukhtara.jpg',
+    bg_burning:        'img/bg_basra_burning.jpg',
+    bg_mosque:         'img/bg_basra_mosque.jpg',
+    bg_marsh:          'img/bg_marsh_uprising.jpg',
+    bg_salt:           'img/bg_salt_marshes.jpg',
+    bg_samarra:        'img/bg_samarra_court.jpg',
+    bg_desert:         'img/bg_desert_retreat.jpg',
+    bg_prison:         'img/bg_wasit_prison.jpg',
+  };
+
+  function loadImg(src) {
+    return new Promise(resolve => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = () => resolve(null);
+      img.src = src;
+    });
+  }
+
+  const entries = await Promise.all(
+    Object.entries(IMG_MANIFEST).map(async ([k, src]) => [k, await loadImg(src)])
+  );
+  for (const [k, img] of entries) {
+    if (img && img.naturalWidth > 0) Z3.IMG[k] = img;
+  }
+
+  if (document.fonts && document.fonts.ready) {
+    await document.fonts.ready;
+  }
+
+  // Exact Cinema EDL windows derived live from timeline.json (complement of 4 map3d windows)
+  const C = TL.cues;
+  const CINEMA_WINDOWS = [
+    [0.0,         C.map1_start],
+    [C.map1_end,  C.map2_start],
+    [C.map2_end,  C.map3_start],
+    [C.map3_end,  C.map4_start],
+    [C.map4_end,  TL.total + 0.1],
+  ];
+
+  window.renderFrame = function(t) {
+    const inWin = CINEMA_WINDOWS.some(([a, b]) => t >= a - 0.05 && t <= b + 0.05);
+    if (!inWin) return false;
+
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = '#0e1220';
+    ctx.fillRect(0, 0, 1920, 1080);
+
+    if (t < C.cold_end) {
+      if (window.drawColdOpen) window.drawColdOpen(ctx, t, TL);
+    } else if (t < C.act2_start) {
+      if (window.drawAct1) window.drawAct1(ctx, t, TL);
+    } else if (t < C.act3_start) {
+      if (window.drawAct2) window.drawAct2(ctx, t, TL);
+    } else if (t < C.act4_start) {
+      if (window.drawAct3) window.drawAct3(ctx, t, TL);
+    } else if (t < C.act5_start) {
+      if (window.drawAct4) window.drawAct4(ctx, t, TL);
+    } else if (t < C.act6_start) {
+      if (window.drawAct5) window.drawAct5(ctx, t, TL);
+    } else if (t < C.eval_start) {
+      if (window.drawAct6) window.drawAct6(ctx, t, TL);
+    } else if (t < C.epilogue_start) {
+      if (window.drawEvaluation) window.drawEvaluation(ctx, t, TL);
+    } else {
+      if (window.drawEpilogue) window.drawEpilogue(ctx, t, TL);
+    }
+
+    ctx.restore();
+
+    // Subtle unified cinema finishing (grain + airy vignette + smooth EDL fades)
+    Z3.postProcess(ctx, t, CINEMA_WINDOWS, TL.total);
+    return true;
+  };
+
+  window.READY = true;
+})();
+</script>
+</body>
+</html>

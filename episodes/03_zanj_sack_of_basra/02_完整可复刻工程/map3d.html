@@ -1,0 +1,182 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8"><link rel="icon" href="data:,">
+<style>
+html, body {
+  margin: 0; padding: 0; background: #04060a;
+  overflow: hidden; width: 1920px; height: 1080px;
+}
+#c { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+#ov {
+  position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+  pointer-events: none;
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "Hiragino Mincho ProN", serif;
+  color: #f3e6c4;
+}
+.lab {
+  position: absolute; transform: translate(-50%, -100%); white-space: nowrap;
+  font-family: "PingFang SC", "STHeiti", "Hiragino Sans GB", sans-serif;
+  font-size: 21px; font-weight: 600; letter-spacing: 3px; color: #f6ecd6;
+  text-shadow: 0 0 7px #000, 0 0 16px #000, 0 2px 3px #000;
+  padding-bottom: 13px;
+}
+.lab::after {
+  content: ""; position: absolute; left: 50%; bottom: 2px; width: 1.5px; height: 9px;
+  background: linear-gradient(#f2e8d2bb, transparent);
+}
+.lab.region {
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 32px; font-weight: 900; letter-spacing: 14px;
+  color: #ffe6aa; text-shadow: 0 3px 18px #000, 0 0 34px rgba(0,0,0,0.95);
+  padding-bottom: 0; transform: translate(-50%, -50%);
+}
+.lab.region::after { display: none; }
+.lab.region.red { color: #ffbeb0; }
+.lab.region.blue { color: #cce4ff; }
+.lab.region.amber { color: #ffd992; }
+
+/* Signature Metallic Portrait Token */
+.pin {
+  position: absolute; transform: translate(-50%, -100%);
+  width: 84px; height: 98px; pointer-events: none; z-index: 20;
+}
+.pin .pname {
+  position: absolute; top: -30px; left: 50%; transform: translateX(-50%);
+  background: rgba(7, 9, 13, 0.92);
+  border: 1px solid rgba(242, 188, 92, 0.85);
+  padding: 2px 13px; border-radius: 3px; white-space: nowrap;
+  font-family: "PingFang SC", "STHeiti", sans-serif;
+  font-size: 17px; font-weight: 700; letter-spacing: 2px; color: #fff4d8;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.95);
+}
+.pin.enemy .pname { border-color: rgba(88, 168, 255, 0.90); color: #dceeff; }
+.pin.rebel .pname { border-color: rgba(248, 72, 52, 0.92); color: #ffe0da; }
+.pin .ring {
+  position: relative; width: 74px; height: 74px; margin: 0 auto; border-radius: 50%;
+  border: 3px solid #f0b64a;
+  box-shadow: 0 0 20px rgba(0,0,0,0.96), 0 0 18px rgba(255, 178, 56, 0.48), inset 0 0 8px rgba(0,0,0,0.7);
+  overflow: hidden; background: #12151c;
+}
+.pin.enemy .ring {
+  border-color: #4aa0ff;
+  box-shadow: 0 0 20px rgba(0,0,0,0.96), 0 0 18px rgba(68, 152, 255, 0.52), inset 0 0 8px rgba(0,0,0,0.7);
+}
+.pin.rebel .ring {
+  border-color: #f03824;
+  box-shadow: 0 0 20px rgba(0,0,0,0.96), 0 0 20px rgba(242, 52, 32, 0.58), inset 0 0 8px rgba(0,0,0,0.7);
+}
+.pin .ring img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pin .ploc {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(transparent, rgba(0,0,0,0.95));
+  text-align: center;
+  font-family: "PingFang SC", "STHeiti", sans-serif;
+  font-size: 11px; font-weight: 600; color: #f8ebd0; padding: 6px 0 5px;
+}
+.pin .tip {
+  width: 0; height: 0; margin: -1px auto 0;
+  border-left: 8px solid transparent; border-right: 8px solid transparent;
+  border-top: 11px solid #f0b64a;
+}
+.pin.enemy .tip { border-top-color: #4aa0ff; }
+.pin.rebel .tip { border-top-color: #f03824; }
+
+/* Stamp Seal Marker */
+.failstamp {
+  position: absolute; transform: translate(-50%, -50%) rotate(-9deg);
+  padding: 4px 16px; border: 3px solid #ff3a28; border-radius: 5px;
+  background: rgba(28, 4, 4, 0.86); white-space: nowrap;
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 28px; font-weight: 900; letter-spacing: 5px; color: #ff523e;
+  text-shadow: 0 0 14px rgba(255,40,20,0.85), 0 2px 8px #000;
+  box-shadow: 0 0 22px rgba(255,36,20,0.48), inset 0 0 10px rgba(255,36,20,0.28);
+  z-index: 28;
+}
+
+.badge {
+  position: absolute; transform: translate(-50%, -50%); white-space: nowrap;
+  background: rgba(7, 9, 14, 0.88);
+  border: 1px solid rgba(235, 196, 112, 0.74);
+  box-shadow: 0 8px 26px rgba(0,0,0,0.92);
+  padding: 8px 22px; border-radius: 4px; z-index: 25;
+  font-family: "PingFang SC", "STHeiti", sans-serif;
+  font-size: 22px; font-weight: 600; letter-spacing: 3px; color: #fcedc8;
+}
+.badge.red { border-color: rgba(248, 86, 66, 0.85); color: #ffc8be; }
+.badge.gold { border-color: rgba(255, 206, 98, 0.90); color: #ffe6a4; }
+.badge.blue { border-color: rgba(88, 168, 255, 0.88); color: #d6ecff; }
+
+.cap {
+  position: absolute; top: 48px; left: 0; width: 1920px; text-align: center;
+  opacity: 0; z-index: 30;
+}
+.cap .yr {
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0.84), transparent 74%);
+  padding: 6px 34px; font-weight: 700; font-size: 26px; letter-spacing: 14px;
+  color: #ecc872; display: inline-flex; align-items: center; gap: 22px;
+  text-shadow: 0 0 18px #000;
+}
+.cap .yr::before, .cap .yr::after {
+  content: ""; width: 100px; height: 1px;
+  background: linear-gradient(90deg, transparent, #ecc872);
+}
+.cap .yr::after { background: linear-gradient(90deg, #ecc872, transparent); }
+.cap .big {
+  font-weight: 900; font-size: 64px; letter-spacing: 12px; margin-top: 8px;
+  color: #fcf3de; text-shadow: 0 4px 26px #000, 0 0 52px rgba(0,0,0,0.92);
+}
+.cap .big.gold { color: #ffd982; text-shadow: 0 3px 0 #6b3f0c, 0 5px 26px #000, 0 0 44px rgba(255,175,45,0.55); }
+.cap .big.red { color: #ffb2a4; text-shadow: 0 4px 26px #000, 0 0 44px rgba(235,50,30,0.60); }
+
+#legend {
+  position: absolute; top: 34px; right: 36px; z-index: 32;
+  background: rgba(6, 8, 13, 0.84);
+  border: 1px solid rgba(236, 197, 112, 0.45);
+  border-radius: 5px; padding: 8px 16px;
+  display: flex; flex-direction: column; gap: 6px;
+  font-family: "PingFang SC", "STHeiti", sans-serif;
+  font-size: 16px; font-weight: 600; letter-spacing: 2px; color: #efe3c8;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.85);
+}
+#truth {
+  position: absolute; top: 34px; left: 36px; z-index: 32;
+  background: rgba(8, 10, 15, 0.82);
+  border: 1px solid rgba(217, 164, 65, 0.55);
+  border-left: 4px solid #d93822;
+  padding: 6px 14px; border-radius: 3px;
+  font-family: "PingFang SC", "STHeiti", sans-serif;
+  font-size: 15px; font-weight: 600; letter-spacing: 2px; color: #f2e4c6;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.8);
+}
+.lg-item { display: flex; align-items: center; gap: 9px; white-space: nowrap; }
+.lg-dot { width: 13px; height: 13px; border-radius: 2px; border: 1px solid rgba(255,255,255,0.45); }
+
+#flash { position: absolute; inset: 0; background: #fff0cc; opacity: 0; mix-blend-mode: screen; z-index: 40; }
+#black { position: absolute; inset: 0; background: #000; opacity: 0; z-index: 50; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<div id="ov">
+  <div id="labels"></div>
+  <div id="pins"></div>
+  <div id="stamps"></div>
+  <div id="badges"></div>
+  <div id="caps"></div>
+  <div id="truth">史实 · 战略态势</div>
+  <div id="legend"></div>
+  <div id="flash"></div>
+  <div id="black"></div>
+</div>
+<script type="importmap">
+{
+  "imports": {
+    "three": "./node_modules/three/build/three.module.js",
+    "three/addons/": "./node_modules/three/examples/jsm/"
+  }
+}
+</script>
+<script type="module" src="map3d.js"></script>
+</body>
+</html>
